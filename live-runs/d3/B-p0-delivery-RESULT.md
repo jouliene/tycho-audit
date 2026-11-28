@@ -1,0 +1,7 @@
+# Part B/S5 p0 malformed raw-value admission attempt
+
+**Result: NOT DELIVERED TO NODE ADMISSION after two focused attempts.** Release binary SHA-256: `25562000ba76305b68ad8e827e9c66546c61640a20ebb31f37c175568f3c93b7`. Tycho and all four sibling repositories at `audited/v1.0.0-rc2`.
+
+The exact empty-cell raw BOC candidate for mandatory config parameter 0 was sent through the repository `tool bc set-param --raw-value` CLI on two fresh four-validator networks, `d3-rc2-config-a1` and `d3-rc2-config-a2`. Both CLI calls returned a message hash. On `a2`, `getDstTransaction` found the config-contract transaction (`9676c443…`), which completed without abort or action error. The active raw p0 remained the original 32-byte `0x55` config address at config seqno 0 through MC 27. Neither attempt produced the expected `rejecting config contract update: … cell underflow` line on any validator within the 120-second observation. The message reached the contract, but the intended malformed candidate was not observed by node admission. This is not a PASS for the p0 admission guard.
+
+The `a1` matrix runner recorded `FAIL` because its strict admission-log expectation was unmet. It copied all four full stdout logs to `<server-workdir>/net/d3-rc2-config-a1/config-matrix/node[1-4].stdout.log` and stopped the network. The second attempt's full logs remain under `<server-workdir>/net/d3-rc2-config-a2/`. Subsequent matrix rows use `a2`; p0 is explicitly skipped as `NOT_DELIVERED` in that runner's evidence so it does not conceal the missing admission proof.

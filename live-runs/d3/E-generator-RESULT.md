@@ -1,0 +1,5 @@
+# Part E large-state generator build checkpoint
+
+**Tooling PASS; live E1–E3 pending.** Frozen RC2 release binary SHA-256: `25562000ba76305b68ad8e827e9c66546c61640a20ebb31f37c175568f3c93b7`. Tycho and all four sibling repositories in the user-designated workspace are tagged `audited/v1.0.0-rc2`.
+
+The separate `d3-large-state` generator was staged from the D3 harness and RC2 library source, then built through `remote-cargo.sh` with `cargo test && cargo build --release` on cores 0–15. Both Rust VM tests passed. Current generator SHA-256: `21ab88d30991b7ee8c0b995dfbf41c11ff706c51ac3ed85aed48058fb7a82c2f`; server path `<server-workdir>/target/d3-large-state/release/d3-large-state`. The initial offline `plan 8 8000` report gave 64,010 unique cells, but an 8,000-cell external BOC is about 128 KB and exceeds RC2 genesis p43's 65,535-byte limit. The deliverable default is now 16×4,000: each growth message is about 64,046 bytes and the planned persistent data has 64,018 unique cells. Actual on-chain state size remains to be measured. Initial build/test output is in `E-generator-build.log`; the corrected build/test output is in `E-generator-build-v2.log`.
